@@ -8,21 +8,26 @@ import AppSidebar from "@/components/app-sidebar";
 import { createDatabase } from "@/lib/db";
 
 export default function EditorLayout() {
+  const [db, setDb] = useState<IDBDatabase | null>(null);
+
   useEffect(() => {
     const connectDB = async ()=>{
       const db = await createDatabase();
-      console.log(db)
-      return db;
+      setDb(db)
     }
     connectDB();
   }, []);
-
+  if (!db){
+    return(
+      <p>Loading...</p>
+    )
+  }
   return (
     <SidebarProvider>
-      <AppSidebar />
+      <AppSidebar db={db} />
       <main className="">
         <SidebarTrigger />
-        <Editor />
+        <Editor db={db}/>
       </main>
     </SidebarProvider>
   );
