@@ -37,9 +37,13 @@ import {
 
 type AppSidebarProps = {
   db: IDBDatabase | null;
+  zenMode: boolean;
 };
 
-export default function AppSidebar({ db }: AppSidebarProps) {
+export default function AppSidebar({ db, zenMode }: AppSidebarProps) {
+  if(zenMode){
+    return null
+  }
   const [title, setTitle] = useState("Default Title");
   const [notes, setNotes] = useState<Notes[] | []>([]);
   const navigate = useNavigate();
@@ -50,7 +54,7 @@ export default function AppSidebar({ db }: AppSidebarProps) {
       setNotes(allNotes);
     };
     getNotes();
-  }, [db, notes]);
+  }, [db]);
 
   const createNote = async (title: string) => {
     const noteId = uuidv4();

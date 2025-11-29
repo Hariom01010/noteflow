@@ -10,7 +10,7 @@ import CodeBlock from "@tiptap/extension-code-block";
 import { useEditor, EditorContent } from "@tiptap/react";
 import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
-import { Check, Maximize2, Pencil } from "lucide-react";
+import { Check, Maximize2, Minimize2, Pencil } from "lucide-react";
 import MenuEditor from "./MenuEditor";
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
@@ -19,9 +19,10 @@ import { getNoteById, putNote } from "@/lib/db";
 
 type EditorProps = {
   db: IDBDatabase | null;
+  zenMode: boolean;
 };
 
-export const Editor = ({ db }: EditorProps) => {
+export const Editor = ({ db, zenMode, setZenMode }: EditorProps) => {
   const { noteId } = useParams();
   const [note, setNote] = useState<Notes>();
   const [title, setTitle] = useState("");
@@ -101,8 +102,11 @@ export const Editor = ({ db }: EditorProps) => {
           </Button>
         </div>
         <div>
-          <Button className="bg-transparent text-white my-3 hover:bg-transparent cursor-pointer">
-            <Maximize2 /> Zen Mode
+          <Button
+            className="bg-transparent text-white my-3 hover:bg-transparent cursor-pointer"
+            onClick={setZenMode}
+          >
+            {zenMode?<Minimize2 />:<Maximize2 />} Zen Mode
           </Button>
           <Button onClick={saveContent} disabled={dirty ? false : true}>
             Save
